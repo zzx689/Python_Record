@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "生成：cmake 配置",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=Debug"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "生成：编译全部",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "build", "-j4"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "生成：cmake 配置",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "运行当前文件",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/${fileBasenameNoExtension}",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DISPLAY": ":0",
+          "XAUTHORITY": "/run/user/1000/gdm/Xauthority"
+        }
+      },
+      "dependsOn": "生成：编译全部",
+      "problemMatcher": []
+    }
+  ]
+}
